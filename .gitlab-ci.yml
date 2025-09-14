@@ -3,6 +3,35 @@ stages:
   - test
   - deploy
 
-include:
-  - local: 'backend/gitlab-ci.yml'
-  - local: 'frontend/gitlab-ci.yml'
+build_backend:
+  stage: build
+  script:
+    - echo "Building backend..."
+    # ضع هنا أي أوامر build للباك إند
+  only:
+    - deploy-main
+
+build_frontend:
+  stage: build
+  script:
+    - echo "Building frontend..."
+    # ضع هنا أي أوامر build للفرونت إند
+  only:
+    - deploy-main
+
+test:
+  stage: test
+  script:
+    - echo "Running tests..."
+    # ضع هنا أوامر الاختبارات
+  only:
+    - deploy-main
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying application..."
+    # ضع هنا أوامر النشر
+  only:
+    - deploy-main
+
