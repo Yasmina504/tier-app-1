@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: tier-app-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: tierapp
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppassword
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - backend-db-network
+
+  backend:
+    build: ./backend
+    container_name: tier-app-backend
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: tierapp
+      DB_USER: appuser
+      DB_PASSWORD: apppassword
+    ports:
+      - "5000:5000"
+    networks:
+      - frontend-backend-network
+      - backend-db-network
+
+  frontend:
+    build: ./frontend
+    container_name: tier-app-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    networks:
+      - frontend-backend-network
+
+volumes:
+  db_data:
+
+networks:
+  frontend-backend-network:
+  backend-db-network:
+

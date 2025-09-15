@@ -1,9 +1,18 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 function App() {
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    fetch(process.env.REACT_APP_API_URL)
+      .then(res => res.text())
+      .then(data => setMessage(data))
+      .catch(err => setMessage('Error connecting to backend'));
+  }, []);
+
   return (
     <div>
-      <h1>Welcome</h1>
+      <h1>{message}</h1>
     </div>
   );
 }

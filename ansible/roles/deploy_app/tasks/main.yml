@@ -1,0 +1,17 @@
+---
+- name: Copy backend files
+  copy:
+    src: backend/
+    dest: /home/yasmina/backend/
+    owner: yasmina
+    group: yasmina
+    mode: '0755'
+
+- name: Copy frontend files
+  copy:
+    src: frontend/
+    dest: /home/yasmina/frontend/
+    owner: yasmina
+    group: yasmina
+    mode: '0755'
+
